@@ -3,22 +3,15 @@
   "short_name": "ابن حميدو",
   "description": "أشهى الأسماك والمأكولات البحرية في زهرة العاصمة",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0f0f13",
-  "theme_color": "#d4af37",
+  "theme_color": "#0f0f13",
   "orientation": "portrait",
   "lang": "ar",
   "dir": "rtl",
   "icons": [
-    {
-      "src": "icon-192.png.jpg.jpeg",
-      "sizes": "192x192",
-      "type": "image/jpeg"
-    },
-    {
-      "src": "icon-512.png.jpg.jpeg",
-      "sizes": "512x512",
-      "type": "image/jpeg"
-    }
+    { "src": "icon-192.png.jpg.jpeg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" },
+    { "src": "icon-512.png.jpg.jpeg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
   ]
 }
