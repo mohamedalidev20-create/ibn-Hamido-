@@ -33,7 +33,8 @@ const translations = {
         toast_fill: "يرجى ملء الحقول المطلوبة",
         toast_update: "جاري تحديث التطبيق...",
         toast_install_success: "جاري تثبيت التطبيق...",
-        toast_install_fail: "التطبيق مثبت بالفعل أو غير مدعوم"
+        toast_install_fail: "التطبيق مثبت بالفعل أو غير مدعوم",
+        no_results: "لا توجد نتائج مطابقة"
     },
     en: {
         update_btn: "🔄 Update App to Latest Version",
@@ -68,7 +69,8 @@ const translations = {
         toast_fill: "Please fill required fields",
         toast_update: "Updating app...",
         toast_install_success: "Installing app...",
-        toast_install_fail: "App already installed or not supported"
+        toast_install_fail: "App already installed or not supported",
+        no_results: "No matching results"
     }
 };
 
@@ -243,7 +245,7 @@ function renderProducts() {
     }
 
     if (filtered.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); margin-top:20px;">لا توجد نتائج مطابقة</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); margin-top:20px;">${t.no_results}</p>`;
         return;
     }
 
@@ -368,6 +370,4 @@ function submitOrder() {
     let msg = `🐟 *New Order - Ibn Hamido*\n\n`;
     msg += `👤 Name: ${name}\n📱 Phone: ${phone}\n📍 Address: ${address}\n`;
     if (building) msg += `🏢 Building: ${building}\n`;
-    if (notes) msg += `📝 Notes: ${notes}\n`;
-    msg += `\n🛒 *Items:*\n`;
-    cart.forEach(x => { msg += `• $
+    if (notes) msg += `📝 Not
