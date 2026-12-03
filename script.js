@@ -27,7 +27,10 @@ const translations = {
         toast_added: "تمت الإضافة للسلة", toast_empty: "السلة فاضية!", toast_success: "✅ تم إرسال الطلب بنجاح!",
         toast_fill: "يرجى ملء الحقول المطلوبة", toast_update: "جاري تحديث التطبيق...",
         toast_install_success: "جاري تثبيت التطبيق...", toast_install_fail: "التطبيق مثبت بالفعل أو غير مدعوم",
-        no_results: "لا توجد نتائج مطابقة", cart_empty: "السلة فاضية 🛒"
+        no_results: "لا توجد نتائج مطابقة", cart_empty: "السلة فاضية 🛒",
+        toast_installed: "التطبيق مثبت بالفعل ✅",
+        toast_ios: "اضغط زر المشاركة ⬆️ في سفاري ثم اختر «إضافة إلى الشاشة الرئيسية»",
+        toast_manual: "اضغط ⋮ أعلى المتصفح ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»"
     },
     en: {
         update_btn: "🔄 Update App to Latest Version", header_title: "Ibn Hamido",
@@ -42,7 +45,10 @@ const translations = {
         toast_added: "Added to cart", toast_empty: "Cart is empty!", toast_success: "✅ Order sent successfully!",
         toast_fill: "Please fill required fields", toast_update: "Updating app...",
         toast_install_success: "Installing app...", toast_install_fail: "App already installed or not supported",
-        no_results: "No matching results", cart_empty: "Your cart is empty 🛒"
+        no_results: "No matching results", cart_empty: "Your cart is empty 🛒",
+        toast_installed: "App is already installed ✅",
+        toast_ios: "Tap the Share button ⬆️ in Safari then choose Add to Home Screen",
+        toast_manual: "Tap ⋮ in your browser then choose Install app / Add to Home screen"
     }
 };
 
@@ -346,12 +352,12 @@ function submitOrder() {
 }
 
 /* ================= TOAST ================= */
-function showToast(msg) {
+function showToast(msg, ms) {
     const el = $('toast');
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    toastTimer = setTimeout(() => el.classList.remove('show'), ms || 2500);
 }
 
 /* ================= PWA ================= */
@@ -361,14 +367,25 @@ window.addEventListener('beforeinstallprompt', e => {
 });
 window.addEventListener('appinstalled', () => { deferredPrompt = null; });
 
+function isStandalone() {
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function isIOS() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
 function installPWA() {
     const t = translations[currentLang];
+    if (isStandalone()) { showToast(t.toast_installed); return; }
     if (deferredPrompt) {
         deferredPrompt.prompt();
         deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
         showToast(t.toast_install_success);
+    } else if (isIOS()) {
+        showToast(t.toast_ios, 6000);
     } else {
-        showToast(t.toast_install_fail);
+        showToast(t.toast_manual, 6000);
     }
 }
 
