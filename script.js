@@ -52,6 +52,8 @@ const translations = {
     }
 };
 
+const badgeEn = { "مميز": "Special", "فاخر": "Premium", "الأشهر": "Best Seller" };
+
 let currentLang = lsGet('ihm_lang', 'ar');
 if (!translations[currentLang]) currentLang = 'ar';
 let currentTheme = lsGet('ihm_theme', 'dark');
@@ -210,7 +212,7 @@ function renderProducts() {
         if (p.badge) {
             const bd = document.createElement('span');
             bd.className = 'badge';
-            bd.textContent = p.badge;
+            bd.textContent = currentLang === 'en' ? (badgeEn[p.badge] || p.badge) : p.badge;
             card.appendChild(bd);
         }
 
