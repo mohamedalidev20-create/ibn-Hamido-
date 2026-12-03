@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>أسماك ابن حميدو</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f0f13">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-192.png.jpg.jpg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Intro Screen -->
+    <div id="intro-screen">
+        <img src="logo.png.jpg.jpg" class="intro-logo" alt="Logo" onerror="this.src='icon-512.png.jpg.jpg'">
+        
+        <!-- زرار التحديث (مخفي دايماً لحد ما يكتشف تحديث) -->
+        <button class="enter-btn" id="update-btn" onclick="forceUpdate()" style="display: none; background: #10b981; margin-bottom: 15px; align-items: center; gap: 10px; font-size: 1rem; padding: 12px 30px;">
+            <span>🔄 تحديث التطبيق لأحدث نسخة</span>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header" id="main-header">
+        <div class="header-right">
+            <img src="icon-192.png.jpg.jpg" class="header-logo-img" alt="Logo" onerror="this.src='logo.png.jpg.jpg'">
+            <span class="header-title">ابن حميدو</span>
+        </div>
+        <div class="header-left">
+            <button class="icon-btn" onclick="openSettings()">⚙️</button>
+            <button class="icon-btn" onclick="openCart()">
+                🛒 <span class="cart-badge" id="cart-badge" style="display:none;">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="app-content">
+        
+        <!-- Advertisement Banner -->
+        <a href="https://bio.site/mohamedali1" target="_blank" class="ad-banner" style="background-image: url('ad-banner.png.png'); background-size: cover; background-position: center; height: 120px; display: flex; align-items: center; justify-content: center; text-decoration: none; margin: 15px; border-radius: 14px; border: 1px solid var(--gold); box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            <div style="background: rgba(0,0,0,0.6); padding: 8px 15px; border-radius: 8px; text-align: center;">
+                <h3 style="color: var(--gold); font-size: 1rem; margin-bottom: 4px;">✨ عايز موقع زي ده لمشروعك؟</h3>
+                <p style="color: #fff; font-size: 0.8rem;">تواصل معايا من هنا 🚀</p>
+            </div>
+        </a>
+
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="ابحث عن أكلة..." id="search-input" onkeyup="filterProducts()">
+        </div>
+        <div class="tabs-container" id="tabs-container"></div>
+        <div class="products-grid" id="products-grid"></div>
+
+        <!-- Google Maps Section -->
+        <div class="map-section">
+            <h3 style="text-align:center; color:var(--gold); margin-bottom:10px;">📍 موقعنا على الخريطة</h3>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13817.843910083578!2d31.3152257!3d30.0925502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583f5b7b8b7b7b%3A0x7b7b7b7b7b7b7b7b!2sZahraa%20El%20Asema%2C%20Al%20Marg%2C%20Cairo%20Governorate!5e0!3m2!1sar!2seg!4v1700000000000!5m2!1sar!2seg" width="100%" height="250" style="border:0; border-radius: 14px;" allowfullscreen="" loading="lazy"></iframe>
+            <a href="https://maps.app.goo.gl/FdRptpDvYspwfEGLA" target="_blank" class="checkout-btn" style="display:block; text-align:center; margin-top:15px; text-decoration:none; line-height: 1.5;">فتح في تطبيق الخرائط 🗺️</a>
+        </div>
+    </main>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+    <!-- Cart Panel -->
+    <aside class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h3>سلة الطلبات</h3>
+            <button class="icon-btn" onclick="closeAll()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold;">
+                <span>الإجمالي:</span>
+                <span style="color:var(--gold);" id="cart-total">0 جنيه</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">تأكيد الطلب</button>
+        </div>
+    </aside>
+
+    <!-- Settings Panel -->
+    <aside class="settings-panel" id="settings-panel">
+        <div class="settings-header">
+            <h3>الإعدادات</h3>
+            <button class="icon-btn" onclick="closeAll()">✕</button>
+        </div>
+        
+        <button class="install-btn" id="install-btn" onclick="installPWA()">📲 تثبيت التطبيق</button>
+
+        <div class="setting-item">
+            <label>اللغة</label>
+            <div class="btn-group">
+                <button class="toggle-btn active" onclick="setLang('ar')">عربي</button>
+                <button class="toggle-btn" onclick="setLang('en')">English</button>
+            </div>
+        </div>
+
+        <div class="setting-item">
+            <label>المظهر</label>
+            <div class="btn-group">
+                <button class="toggle-btn active" onclick="setTheme('dark')">ليلي 🌙</button>
+                <button class="toggle-btn" onclick="setTheme('light')">نهاري ☀️</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-box">
+            <h3 style="text-align:center; margin-bottom:15px; color:var(--gold);">تفاصيل الطلب</h3>
+            <input type="text" id="order-name" placeholder="الاسم بالكامل *">
+            <input type="tel" id="order-phone" placeholder="رقم الموبايل *">
+            <input type="text" id="order-address" placeholder="العنوان بالتفصيل *">
+            <input type="text" id="order-building" placeholder="رقم العمارة (اختياري)">
+            <textarea id="order-notes" placeholder="ملاحظات (اختياري)" rows="2"></textarea>
+            <div style="display:flex; gap:10px; margin-top:15px;">
+                <button class="checkout-btn" style="background:var(--bg-card); color:var(--text); border:1px solid var(--border);" onclick="closeAll()">إلغاء</button>
+                <button class="checkout-btn" style="background:var(--success); color:#fff;" onclick="submitOrder()">إرسال الطلب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast (قابل للضغط لفتح السلة) -->
+    <div class="toast" id="toast" onclick="openCart()"></div>
+
+    <script src="script.js"></script>
+</body>
+                                                                                                                                                                                                                                  </html>
