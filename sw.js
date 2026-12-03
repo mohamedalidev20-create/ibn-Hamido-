@@ -1,27 +1,25 @@
-const CACHE_NAME = 'ibn-hamido-v5'; // غيرت الرقم ده عشان يجبر التطبيق يقرا الكود الجديد
+const CACHE_NAME = 'ibn-hamido-v6'; 
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './script.js',
   './manifest.json',
-  './icon-192.png.jpg.jpg',
-  './icon-512.png.jpg.jpg',
-  './logo.png.jpg.jpg',
-  './ad-banner.png.png'
+  './icon-192.png.jpg.jpeg',
+  './icon-512.png.jpg.jpeg',
+  './logo.png.jpg.jpeg',
+  './ad-banner.png.png.jpeg'
 ];
 
-// تثبيت الـ Service Worker
 self.addEventListener('install', (e) => {
   self.skipWaiting(); 
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS).catch(err => console.log('Error caching assets', err));
+      return cache.addAll(ASSETS).catch(err => console.log('Error caching', err));
     })
   );
 });
 
-// تفعيل وحذف الكاش القديم
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) => {
@@ -36,7 +34,6 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// جلب الملفات
 self.addEventListener('fetch', (e) => {
   e.respondWith(
     fetch(e.request).then((response) => {
@@ -50,7 +47,6 @@ self.addEventListener('fetch', (e) => {
   );
 });
 
-// استقبال أمر التحديث
 self.addEventListener('message', (event) => {
   if (event.data && event.data.action === 'skipWaiting') {
     self.skipWaiting();
