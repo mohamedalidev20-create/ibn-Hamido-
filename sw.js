@@ -1,14 +1,14 @@
-const CACHE_NAME = 'ibn-hamido-v5'; // غيرت الرقم ده عشان يجبر التطبيق يقرا الكود الجديد
+const CACHE_NAME = 'ibn-hamido-v7'; // غيرنا الرقم لـ 7 عشان يجبر التحديث
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './script.js',
   './manifest.json',
-  './icon-192.png.jpg.jpg',
-  './icon-512.png.jpg.jpg',
-  './logo.png.jpg.jpg',
-  './ad-banner.png.png'
+  './icon-192.png.jpg.jpeg',
+  './icon-512.png.jpg.jpeg',
+  './logo.png.jpg.jpeg',
+  './ad-banner.png.png.jpeg'
 ];
 
 // تثبيت الـ Service Worker
