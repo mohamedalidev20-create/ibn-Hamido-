@@ -177,7 +177,6 @@ function setLang(lang) {
 document.addEventListener('DOMContentLoaded', () => {
     translatePage();
     
-    // دالة تثبيت التطبيق
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
@@ -304,4 +303,71 @@ function updateCartUI() {
         <div class="cart-item">
             <img src="${item.img}" alt="${item.name[currentLang]}" onerror="this.src='https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80'">
             <div class="cart-item-info">
-                <
+                <div class="cart-item-title">${item.name[currentLang]}</div>
+                <div class="cart-item-price">${item.price} ${t.cart_currency} × ${item.qty}</div>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                    <span>${item.qty}</span>
+                    <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function changeQty(id, delta) {
+    const item = cart.find(x => x.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) { cart = cart.filter(x => x.id !== id); }
+    saveCart();
+    updateCartUI();
+}
+
+function saveCart() { localStorage.setItem('ihm_cart', JSON.stringify(cart)); }
+
+/* ================= PANELS ================= */
+function openCart() {
+    document.getElementById('overlay').classList.add('active');
+    document.getElementById('cart-panel').classList.add('active');
+}
+
+function openSettings() {
+    document.getElementById('overlay').classList.add('active');
+    document.getElementById('settings-panel').classList.add('active');
+}
+
+function closeAll() {
+    document.getElementById('overlay').classList.remove('active');
+    document.getElementById('cart-panel').classList.remove('active');
+    document.getElementById('settings-panel').classList.remove('active');
+    document.getElementById('checkout-modal').classList.remove('active');
+}
+
+function openCheckout() {
+    const t = translations[currentLang];
+    if (cart.length === 0) return showToast(t.toast_empty, true);
+    closeAll();
+    document.getElementById('checkout-modal').classList.add('active');
+}
+
+/* ================= ORDER ================= */
+function submitOrder() {
+    const t = translations[currentLang];
+    const name = document.getElementById('order-name').value.trim();
+    const phone = document.getElementById('order-phone').value.trim();
+    const address = document.getElementById('order-address').value.trim();
+    const building = document.getElementById('order-building').value.trim();
+    const notes = document.getElementById('order-notes').value.trim();
+
+    if (!name || !phone || !address) {
+        return showToast(t.toast_fill, true);
+    }
+
+    const total = cart.reduce((s, x) => s + (x.price * x.qty), 0);
+    let msg = `🐟 *New Order - Ibn Hamido*\n\n`;
+    msg += `👤 Name: ${name}\n📱 Phone: ${phone}\n📍 Address: ${address}\n`;
+    if (building) msg += `🏢 Building: ${building}\n`;
+    if (notes) msg += `📝 Notes: ${notes}\n`;
+    msg += `\n🛒 *Items:*\n`;
+    cart.forEach(x => { msg += `• $
