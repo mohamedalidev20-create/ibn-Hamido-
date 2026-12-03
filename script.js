@@ -1,80 +1,54 @@
+/* ================= SETTINGS ================= */
+// حط رقم واتساب المطعم هنا بصيغة دولية من غير + (مثال: 201012345678)
+// لو سبته فاضي الطلب هيتسجل ويظهر رسالة نجاح بس من غير ما يتبعت.
+const WHATSAPP_NUMBER = "";
+
+/* ================= HELPERS ================= */
+const $ = id => document.getElementById(id);
+function lsGet(key, fallback) {
+    try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (e) { return fallback; }
+}
+function lsSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+function setText(id, txt) { const el = $(id); if (el) el.innerText = txt; }
+function setPh(id, txt) { const el = $(id); if (el) el.placeholder = txt; }
+
 /* ================= TRANSLATION DICTIONARY ================= */
 const translations = {
     ar: {
-        update_btn: "🔄 تحديث التطبيق لأحدث نسخة",
-        header_title: "ابن حميدو",
-        ad_title: "✨ عايز موقع زي ده لمشروعك؟",
-        ad_desc: "تواصل معايا من هنا 🚀",
-        search_placeholder: "ابحث عن أكلة...",
-        map_title: "📍 موقعنا على الخريطة",
-        map_btn: "فتح في تطبيق الخرائط 🗺️",
-        cart_title: "سلة الطلبات",
-        cart_total: "الإجمالي:",
-        cart_currency: "جنيه",
-        checkout_btn: "تأكيد الطلب",
-        settings_title: "الإعدادات",
-        install_btn: "📲 تثبيت التطبيق",
-        lang_label: "اللغة",
-        theme_label: "المظهر",
-        theme_dark: "ليلي 🌙",
-        theme_light: "نهاري ☀️",
-        modal_title: "تفاصيل الطلب",
-        form_name: "الاسم بالكامل *",
-        form_phone: "رقم الموبايل *",
-        form_address: "العنوان بالتفصيل *",
-        form_building: "رقم العمارة (اختياري)",
-        form_notes: "ملاحظات (اختياري)",
-        btn_cancel: "إلغاء",
-        btn_submit: "إرسال الطلب",
-        add_to_cart: "أضف للسلة",
-        toast_added: "تمت الإضافة للسلة",
-        toast_empty: "السلة فاضية!",
-        toast_success: "✅ تم إرسال الطلب بنجاح!",
-        toast_fill: "يرجى ملء الحقول المطلوبة",
-        toast_update: "جاري تحديث التطبيق...",
-        toast_install_success: "جاري تثبيت التطبيق...",
-        toast_install_fail: "التطبيق مثبت بالفعل أو غير مدعوم",
-        no_results: "لا توجد نتائج مطابقة"
+        update_btn: "🔄 تحديث التطبيق لأحدث نسخة", header_title: "ابن حميدو",
+        ad_title: "✨ عايز موقع زي ده لمشروعك؟", ad_desc: "تواصل معايا من هنا 🚀",
+        search_placeholder: "ابحث عن أكلة...", map_title: "📍 موقعنا على الخريطة", map_btn: "فتح في تطبيق الخرائط 🗺️",
+        cart_title: "سلة الطلبات", cart_total: "الإجمالي:", cart_currency: "جنيه", checkout_btn: "تأكيد الطلب",
+        settings_title: "الإعدادات", install_btn: "📲 تثبيت التطبيق", lang_label: "اللغة", theme_label: "المظهر",
+        theme_dark: "ليلي 🌙", theme_light: "نهاري ☀️", modal_title: "تفاصيل الطلب",
+        form_name: "الاسم بالكامل *", form_phone: "رقم الموبايل *", form_address: "العنوان بالتفصيل *",
+        form_building: "رقم العمارة (اختياري)", form_notes: "ملاحظات (اختياري)",
+        btn_cancel: "إلغاء", btn_submit: "إرسال الطلب", add_to_cart: "أضف للسلة",
+        toast_added: "تمت الإضافة للسلة", toast_empty: "السلة فاضية!", toast_success: "✅ تم إرسال الطلب بنجاح!",
+        toast_fill: "يرجى ملء الحقول المطلوبة", toast_update: "جاري تحديث التطبيق...",
+        toast_install_success: "جاري تثبيت التطبيق...", toast_install_fail: "التطبيق مثبت بالفعل أو غير مدعوم",
+        no_results: "لا توجد نتائج مطابقة", cart_empty: "السلة فاضية 🛒"
     },
     en: {
-        update_btn: "🔄 Update App to Latest Version",
-        header_title: "Ibn Hamido",
-        ad_title: "✨ Want a website like this?",
-        ad_desc: "Contact me here 🚀",
-        search_placeholder: "Search for a dish...",
-        map_title: "📍 Our Location on Map",
-        map_btn: "Open in Maps 🗺️",
-        cart_title: "Order Cart",
-        cart_total: "Total:",
-        cart_currency: "EGP",
-        checkout_btn: "Confirm Order",
-        settings_title: "Settings",
-        install_btn: "📲 Install App",
-        lang_label: "Language",
-        theme_label: "Theme",
-        theme_dark: "Dark 🌙",
-        theme_light: "Light ☀️",
-        modal_title: "Order Details",
-        form_name: "Full Name *",
-        form_phone: "Phone Number *",
-        form_address: "Detailed Address *",
-        form_building: "Building No. (Optional)",
-        form_notes: "Notes (Optional)",
-        btn_cancel: "Cancel",
-        btn_submit: "Send Order",
-        add_to_cart: "Add to Cart",
-        toast_added: "Added to cart",
-        toast_empty: "Cart is empty!",
-        toast_success: "✅ Order sent successfully!",
-        toast_fill: "Please fill required fields",
-        toast_update: "Updating app...",
-        toast_install_success: "Installing app...",
-        toast_install_fail: "App already installed or not supported",
-        no_results: "No matching results"
+        update_btn: "🔄 Update App to Latest Version", header_title: "Ibn Hamido",
+        ad_title: "✨ Want a website like this?", ad_desc: "Contact me here 🚀",
+        search_placeholder: "Search for a dish...", map_title: "📍 Our Location on Map", map_btn: "Open in Maps 🗺️",
+        cart_title: "Order Cart", cart_total: "Total:", cart_currency: "EGP", checkout_btn: "Confirm Order",
+        settings_title: "Settings", install_btn: "📲 Install App", lang_label: "Language", theme_label: "Theme",
+        theme_dark: "Dark 🌙", theme_light: "Light ☀️", modal_title: "Order Details",
+        form_name: "Full Name *", form_phone: "Phone Number *", form_address: "Detailed Address *",
+        form_building: "Building No. (Optional)", form_notes: "Notes (Optional)",
+        btn_cancel: "Cancel", btn_submit: "Send Order", add_to_cart: "Add to Cart",
+        toast_added: "Added to cart", toast_empty: "Cart is empty!", toast_success: "✅ Order sent successfully!",
+        toast_fill: "Please fill required fields", toast_update: "Updating app...",
+        toast_install_success: "Installing app...", toast_install_fail: "App already installed or not supported",
+        no_results: "No matching results", cart_empty: "Your cart is empty 🛒"
     }
 };
 
-let currentLang = localStorage.getItem('ihm_lang') || 'ar';
+let currentLang = lsGet('ihm_lang', 'ar');
+if (!translations[currentLang]) currentLang = 'ar';
+let currentTheme = lsGet('ihm_theme', 'dark');
 
 /* ================= DATA ================= */
 const categories = {
@@ -125,249 +99,307 @@ const products = [
     { id: 34, cat: "rice", name: {ar: "رز صيادية (كبير)", en: "Sayadiya Rice (Lrg)"}, price: 40, img: "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=500&q=80", badge: "" }
 ];
 
-let cart = JSON.parse(localStorage.getItem('ihm_cart')) || [];
+let cart = [];
+try { cart = JSON.parse(lsGet('ihm_cart', '[]')) || []; } catch (e) { cart = []; }
+if (!Array.isArray(cart)) cart = [];
 let currentCat = 'all';
-let deferredPrompt;
+let deferredPrompt = null;
+let toastTimer = null;
 
-/* ================= TRANSLATION FUNCTION ================= */
+/* ================= TRANSLATE ================= */
 function translatePage() {
     const t = translations[currentLang];
-    
     document.documentElement.lang = currentLang;
     document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
 
-    document.getElementById('btn-update-text').innerText = t.update_btn;
-    document.getElementById('header-title-text').innerText = t.header_title;
-    document.getElementById('ad-title-text').innerText = t.ad_title;
-    document.getElementById('ad-desc-text').innerText = t.ad_desc;
-    document.getElementById('search-input').placeholder = t.search_placeholder;
-    document.getElementById('map-title-text').innerText = t.map_title;
-    document.getElementById('btn-map-text').innerText = t.map_btn;
-    document.getElementById('cart-title-text').innerText = t.cart_title;
-    document.getElementById('cart-total-label').innerText = t.cart_total;
-    document.getElementById('btn-checkout-text').innerText = t.checkout_btn;
-    document.getElementById('settings-title-text').innerText = t.settings_title;
-    document.getElementById('btn-install-text').innerText = t.install_btn;
-    document.getElementById('label-lang').innerText = t.lang_label;
-    document.getElementById('label-theme').innerText = t.theme_label;
-    document.getElementById('btn-theme-dark').innerText = t.theme_dark;
-    document.getElementById('btn-theme-light').innerText = t.theme_light;
-    document.getElementById('modal-title-text').innerText = t.modal_title;
-    document.getElementById('order-name').placeholder = t.form_name;
-    document.getElementById('order-phone').placeholder = t.form_phone;
-    document.getElementById('order-address').placeholder = t.form_address;
-    document.getElementById('order-building').placeholder = t.form_building;
-    document.getElementById('order-notes').placeholder = t.form_notes;
-    document.getElementById('btn-cancel-text').innerText = t.btn_cancel;
-    document.getElementById('btn-submit-text').innerText = t.btn_submit;
-    
-    document.getElementById('btn-lang-ar').classList.toggle('active', currentLang === 'ar');
-    document.getElementById('btn-lang-en').classList.toggle('active', currentLang === 'en');
+    setText('btn-update-text', t.update_btn);
+    setText('header-title-text', t.header_title);
+    setText('ad-title-text', t.ad_title);
+    setText('ad-desc-text', t.ad_desc);
+    setPh('search-input', t.search_placeholder);
+    setText('map-title-text', t.map_title);
+    setText('btn-map-text', t.map_btn);
+    setText('cart-title-text', t.cart_title);
+    setText('cart-total-label', t.cart_total);
+    setText('btn-checkout-text', t.checkout_btn);
+    setText('settings-title-text', t.settings_title);
+    setText('btn-install-text', t.install_btn);
+    setText('label-lang', t.lang_label);
+    setText('label-theme', t.theme_label);
+    setText('btn-theme-dark', t.theme_dark);
+    setText('btn-theme-light', t.theme_light);
+    setText('modal-title-text', t.modal_title);
+    setPh('order-name', t.form_name);
+    setPh('order-phone', t.form_phone);
+    setPh('order-address', t.form_address);
+    setPh('order-building', t.form_building);
+    setPh('order-notes', t.form_notes);
+    setText('btn-cancel-text', t.btn_cancel);
+    setText('btn-submit-text', t.btn_submit);
+
+    $('btn-lang-ar').classList.toggle('active', currentLang === 'ar');
+    $('btn-lang-en').classList.toggle('active', currentLang === 'en');
 
     renderTabs();
     renderProducts();
-    updateCartUI();
+    renderCart();
 }
 
-function setLang(lang) {
-    currentLang = lang;
-    localStorage.setItem('ihm_lang', lang);
+/* ================= LANG / THEME ================= */
+function setLang(l) {
+    currentLang = l;
+    lsSet('ihm_lang', l);
     translatePage();
 }
 
-/* ================= INIT ================= */
-document.addEventListener('DOMContentLoaded', () => {
-    translatePage();
-    
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-    });
-
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js').then(reg => {
-            reg.update();
-            reg.addEventListener('updatefound', () => {
-                const newWorker = reg.installing;
-                newWorker.addEventListener('statechange', () => {
-                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                        const updateBtn = document.getElementById('update-btn');
-                        if(updateBtn) updateBtn.style.display = 'flex';
-                    }
-                });
-            });
-        }).catch(err => console.log('SW registration failed', err));
-
-        window.forceUpdate = function() {
-            showToast(translations[currentLang].toast_update);
-            navigator.serviceWorker.getRegistration().then(reg => {
-                if (reg && reg.waiting) {
-                    reg.waiting.postMessage({ action: 'skipWaiting' });
-                }
-            });
-            setTimeout(() => window.location.reload(true), 1000);
-        };
-    }
-    
-    setTimeout(() => {
-        document.getElementById('intro-screen').classList.add('hidden');
-        document.getElementById('app-content').classList.add('active');
-    }, 2000);
-});
+function setTheme(th) {
+    currentTheme = th;
+    lsSet('ihm_theme', th);
+    document.documentElement.setAttribute('data-theme', th);
+    $('btn-theme-dark').classList.toggle('active', th === 'dark');
+    $('btn-theme-light').classList.toggle('active', th === 'light');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', th === 'dark' ? '#0f0f13' : '#f6f4ee');
+}
 
 /* ================= RENDER ================= */
 function renderTabs() {
-    const container = document.getElementById('tabs-container');
-    const cats = categories[currentLang];
-    container.innerHTML = cats.map(c => 
-        `<button class="tab-btn ${c.id === currentCat ? 'active' : ''}" onclick="setCat('${c.id}')">${c.name}</button>`
-    ).join('');
-}
-
-function setCat(id) {
-    currentCat = id;
-    renderTabs();
-    renderProducts();
+    const box = $('tabs-container');
+    box.innerHTML = '';
+    categories[currentLang].forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'tab' + (c.id === currentCat ? ' active' : '');
+        b.textContent = c.name;
+        b.onclick = () => { currentCat = c.id; renderTabs(); renderProducts(); };
+        box.appendChild(b);
+    });
 }
 
 function renderProducts() {
-    const grid = document.getElementById('products-grid');
-    const searchInput = document.getElementById('search-input');
-    const search = searchInput ? searchInput.value.toLowerCase() : "";
+    const grid = $('products-grid');
+    const q = ($('search-input').value || '').trim().toLowerCase();
     const t = translations[currentLang];
-    
-    let filtered = products;
-    if (currentCat !== 'all') {
-        filtered = filtered.filter(p => p.cat === currentCat);
-    }
-    if (search) {
-        filtered = filtered.filter(p => p.name[currentLang].toLowerCase().includes(search));
-    }
-
-    if (filtered.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); margin-top:20px;">${t.no_results}</p>`;
+    const list = products.filter(p => {
+        const catOk = currentCat === 'all' || p.cat === currentCat;
+        const txt = (p.name.ar + ' ' + p.name.en).toLowerCase();
+        return catOk && (!q || txt.includes(q));
+    });
+    grid.innerHTML = '';
+    if (!list.length) {
+        grid.innerHTML = '<div class="no-results">' + t.no_results + '</div>';
         return;
     }
+    list.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
 
-    grid.innerHTML = filtered.map(p => `
-        <div class="card">
-            <div class="card-img-box">
-                ${p.badge && currentLang === 'ar' ? `<span class="card-badge">${p.badge}</span>` : ''}
-                <img src="${p.img}" alt="${p.name[currentLang]}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80'">
-            </div>
-            <div class="card-info">
-                <div class="card-title">${p.name[currentLang]}</div>
-                <div class="card-price">${p.price} ${t.cart_currency}</div>
-                <button class="add-btn" onclick="addToCart(${p.id})">${t.add_to_cart}</button>
-            </div>
-        </div>
-    `).join('');
+        const img = document.createElement('img');
+        img.className = 'product-img';
+        img.src = p.img;
+        img.alt = p.name[currentLang];
+        img.loading = 'lazy';
+        img.onerror = function () { this.style.visibility = 'hidden'; };
+        card.appendChild(img);
+
+        if (p.badge) {
+            const bd = document.createElement('span');
+            bd.className = 'badge';
+            bd.textContent = p.badge;
+            card.appendChild(bd);
+        }
+
+        const info = document.createElement('div');
+        info.className = 'product-info';
+        const nm = document.createElement('div');
+        nm.className = 'product-name';
+        nm.textContent = p.name[currentLang];
+        const pr = document.createElement('div');
+        pr.className = 'product-price';
+        pr.textContent = p.price + ' ' + t.cart_currency;
+        const btn = document.createElement('button');
+        btn.className = 'add-btn';
+        btn.textContent = t.add_to_cart;
+        btn.onclick = () => addToCart(p.id);
+        info.append(nm, pr, btn);
+        card.appendChild(info);
+        grid.appendChild(card);
+    });
 }
 
-function filterProducts() {
-    renderProducts();
-}
+function filterProducts() { renderProducts(); }
 
 /* ================= CART ================= */
+function saveCart() { lsSet('ihm_cart', JSON.stringify(cart)); }
+
 function addToCart(id) {
-    const p = products.find(x => x.id === id);
-    const existing = cart.find(x => x.id === id);
-    if (existing) { existing.qty++; } 
-    else { cart.push({ ...p, qty: 1 }); }
-    
+    const item = cart.find(i => i.id === id);
+    if (item) item.qty++; else cart.push({ id: id, qty: 1 });
     saveCart();
-    updateCartUI();
+    renderCart();
     showToast(translations[currentLang].toast_added);
 }
 
-function updateCartUI() {
-    const t = translations[currentLang];
-    const badge = document.getElementById('cart-badge');
-    const totalCount = cart.reduce((s, x) => s + x.qty, 0);
-    if (badge) {
-        badge.textContent = totalCount;
-        badge.style.display = totalCount > 0 ? 'flex' : 'none';
-    }
-
-    const totalPrice = cart.reduce((s, x) => s + (x.price * x.qty), 0);
-    const totalEl = document.getElementById('cart-total');
-    if (totalEl) totalEl.textContent = totalPrice + ' ' + t.cart_currency;
-
-    const itemsContainer = document.getElementById('cart-items');
-    if (!itemsContainer) return;
-
-    if (cart.length === 0) {
-        itemsContainer.innerHTML = `<p style="text-align:center; color:var(--text-muted); margin-top:20px;">${t.toast_empty}</p>`;
-        return;
-    }
-
-    itemsContainer.innerHTML = cart.map(item => `
-        <div class="cart-item">
-            <img src="${item.img}" alt="${item.name[currentLang]}" onerror="this.src='https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80'">
-            <div class="cart-item-info">
-                <div class="cart-item-title">${item.name[currentLang]}</div>
-                <div class="cart-item-price">${item.price} ${t.cart_currency} × ${item.qty}</div>
-                <div class="qty-controls">
-                    <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-                    <span>${item.qty}</span>
-                    <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-                </div>
-            </div>
-        </div>
-    `).join('');
-}
-
-function changeQty(id, delta) {
-    const item = cart.find(x => x.id === id);
+function changeQty(id, d) {
+    const item = cart.find(i => i.id === id);
     if (!item) return;
-    item.qty += delta;
-    if (item.qty <= 0) { cart = cart.filter(x => x.id !== id); }
+    item.qty += d;
+    if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
     saveCart();
-    updateCartUI();
+    renderCart();
 }
 
-function saveCart() { localStorage.setItem('ihm_cart', JSON.stringify(cart)); }
+function renderCart() {
+    const t = translations[currentLang];
+    const box = $('cart-items');
+    box.innerHTML = '';
+    let total = 0, count = 0;
+    cart = cart.filter(i => products.some(p => p.id === i.id));
+
+    if (!cart.length) {
+        box.innerHTML = '<div class="cart-empty">' + t.cart_empty + '</div>';
+    }
+    cart.forEach(i => {
+        const p = products.find(x => x.id === i.id);
+        total += p.price * i.qty;
+        count += i.qty;
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML =
+            '<div class="cart-item-info"><div class="cart-item-name"></div><div class="cart-item-price"></div></div>' +
+            '<div class="qty"><button type="button">−</button><span></span><button type="button">+</button></div>';
+        row.querySelector('.cart-item-name').textContent = p.name[currentLang];
+        row.querySelector('.cart-item-price').textContent = (p.price * i.qty) + ' ' + t.cart_currency;
+        const btns = row.querySelectorAll('.qty button');
+        row.querySelector('.qty span').textContent = i.qty;
+        btns[0].onclick = () => changeQty(i.id, -1);
+        btns[1].onclick = () => changeQty(i.id, 1);
+        box.appendChild(row);
+    });
+
+    $('cart-total').textContent = total + ' ' + t.cart_currency;
+    const badge = $('cart-badge');
+    badge.textContent = count;
+    badge.style.display = count ? 'flex' : 'none';
+}
 
 /* ================= PANELS ================= */
+function showOverlay() { $('overlay').classList.add('show'); }
+
 function openCart() {
-    document.getElementById('overlay').classList.add('active');
-    document.getElementById('cart-panel').classList.add('active');
+    closeAll(true);
+    $('cart-panel').classList.add('open');
+    showOverlay();
 }
-
 function openSettings() {
-    document.getElementById('overlay').classList.add('active');
-    document.getElementById('settings-panel').classList.add('active');
+    closeAll(true);
+    $('settings-panel').classList.add('open');
+    showOverlay();
 }
-
-function closeAll() {
-    document.getElementById('overlay').classList.remove('active');
-    document.getElementById('cart-panel').classList.remove('active');
-    document.getElementById('settings-panel').classList.remove('active');
-    document.getElementById('checkout-modal').classList.remove('active');
-}
-
 function openCheckout() {
-    const t = translations[currentLang];
-    if (cart.length === 0) return showToast(t.toast_empty, true);
-    closeAll();
-    document.getElementById('checkout-modal').classList.add('active');
+    if (!cart.length) { showToast(translations[currentLang].toast_empty); return; }
+    closeAll(true);
+    $('checkout-modal').classList.add('show');
+    showOverlay();
+}
+function closeAll(keepOverlay) {
+    $('cart-panel').classList.remove('open');
+    $('settings-panel').classList.remove('open');
+    $('checkout-modal').classList.remove('show');
+    if (keepOverlay !== true) $('overlay').classList.remove('show');
 }
 
 /* ================= ORDER ================= */
 function submitOrder() {
     const t = translations[currentLang];
-    const name = document.getElementById('order-name').value.trim();
-    const phone = document.getElementById('order-phone').value.trim();
-    const address = document.getElementById('order-address').value.trim();
-    const building = document.getElementById('order-building').value.trim();
-    const notes = document.getElementById('order-notes').value.trim();
+    const name = $('order-name').value.trim();
+    const phone = $('order-phone').value.trim();
+    const address = $('order-address').value.trim();
+    const building = $('order-building').value.trim();
+    const notes = $('order-notes').value.trim();
 
-    if (!name || !phone || !address) {
-        return showToast(t.toast_fill, true);
+    if (!name || !phone || !address) { showToast(t.toast_fill); return; }
+    if (!cart.length) { showToast(t.toast_empty); return; }
+
+    let total = 0;
+    let msg = '🐟 *طلب جديد - أسماك ابن حميدو*\n\n';
+    cart.forEach(i => {
+        const p = products.find(x => x.id === i.id);
+        if (!p) return;
+        total += p.price * i.qty;
+        msg += '• ' + p.name.ar + ' × ' + i.qty + ' = ' + (p.price * i.qty) + ' جنيه\n';
+    });
+    msg += '\n💰 *الإجمالي:* ' + total + ' جنيه\n\n';
+    msg += '👤 الاسم: ' + name + '\n📞 الموبايل: ' + phone + '\n📍 العنوان: ' + address + '\n';
+    if (building) msg += '🏢 العمارة: ' + building + '\n';
+    if (notes) msg += '📝 ملاحظات: ' + notes + '\n';
+
+    if (WHATSAPP_NUMBER) {
+        window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
     }
 
-    const total = cart.reduce((s, x) => s + (x.price * x.qty), 0);
-    let msg = `🐟 *New Order - Ibn Hamido*\n\n`;
-    msg += `👤 Name: ${name}\n📱 Phone: ${phone}\n📍 Address: ${address}\n`;
-    if (building) msg += `🏢 Building: ${building}\n`;
-    if (notes) msg += `📝 Not
+    cart = [];
+    saveCart();
+    renderCart();
+    ['order-name', 'order-phone', 'order-address', 'order-building', 'order-notes'].forEach(id => $(id).value = '');
+    closeAll();
+    showToast(t.toast_success);
+}
+
+/* ================= TOAST ================= */
+function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+/* ================= PWA ================= */
+window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+});
+window.addEventListener('appinstalled', () => { deferredPrompt = null; });
+
+function installPWA() {
+    const t = translations[currentLang];
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+        showToast(t.toast_install_success);
+    } else {
+        showToast(t.toast_install_fail);
+    }
+}
+
+async function forceUpdate() {
+    showToast(translations[currentLang].toast_update);
+    try {
+        if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map(r => r.unregister()));
+        }
+        if (window.caches) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map(k => caches.delete(k)));
+        }
+    } catch (e) {}
+    setTimeout(() => location.reload(true), 800);
+}
+
+/* ================= INIT ================= */
+document.addEventListener('DOMContentLoaded', () => {
+    setTheme(currentTheme);
+    translatePage();
+
+    // شاشة البداية
+    setTimeout(() => {
+        const intro = $('intro-screen');
+        intro.classList.add('hide');
+        setTimeout(() => { intro.style.display = 'none'; }, 700);
+    }, 1800);
+
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+});
